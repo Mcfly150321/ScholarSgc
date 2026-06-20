@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase / Arturo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILO CINEMATOGRÁFICO / LETTERBOX ALTERNATIVO --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #e5e5e5;
+            --accent-color: #ffffff;
+            --muted-color: #737373;
+            --border-color: #262626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 4% 8%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-color);
+        }
+
+        header span {
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            font-weight: 400;
+        }
+
+        /* Cuadrícula Responsiva y Proporciones Cinematográficas */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 4rem;
+            flex-grow: 1;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            header {
+                margin-bottom: 2rem;
+            }
+        }
+
+        .video-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-left: 2px solid var(--muted-color);
+            padding-left: 0.75rem;
+        }
+
+        .video-meta h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .video-meta .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted-color);
+        }
+
+        /* Contenedor del video con aspecto rígido y bordes negros limpios */
+        .video-container {
+            position: relative;
+            background: #000000;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Mantiene las barras de aspecto nativas si el clip varía */
+            display: block;
+        }
+
+        footer {
+            margin-top: 6rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--muted-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Arturo</h1>
+        <span>Selected Modules // 2026</span>
+    </header>
+
+    <main class="showcase-grid">
+        
+        <!-- MODULE 01: LEADERSHIP -->
+        <div class="video-wrapper">
+            <div class="video-meta">
+                <h2>01. Leadership Experience</h2>
+                <span class="tag">Mdl_01</span>
+            </div>
+            <div class="video-container">
+                <video 
+                    controls 
+                    preload="metadata" 
+                    playsinline
+                    poster="https://res.cloudinary.com/dflqrkqsf/video/upload/f_auto,q_auto/v1781938489/2026_05_30_22_27_07_rdxihe.jpg"
+                >
+                    <source src="https://res.cloudinary.com/dflqrkqsf/video/upload/f_auto,q_auto/v1781938489/2026_05_30_22_27_07_rdxihe.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <!-- MODULE 02: IMPACT AFTER -->
+        <div class="video-wrapper">
+            <div class="video-meta">
+                <h2>02. Projected Impact</h2>
+                <span class="tag">Mdl_02</span>
+            </div>
+            <div class="video-container">
+                <video 
+                    controls 
+                    preload="metadata" 
+                    playsinline
+                    poster="https://res.cloudinary.com/dflqrkqsf/video/upload/f_auto,q_auto/v1781938810/2026_05_30_22_31_57_kypbtp.jpg"
+                >
+                    <source src="https://res.cloudinary.com/dflqrkqsf/video/upload/f_auto,q_auto/v1781938810/2026_05_30_22_31_57_kypbtp.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Arturo Maldonado</p>
+        <p>Vercel Production Deployment</p>
+    </footer>
+
+</body>
+</html>
